@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOBA POP // ชานมไข่มุกสไตล์ Neo-Brutalism</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800;900&family=Space+Grotesk:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FAF5EF;
+            --orange: #FF7D54;
+            --peach: #FFB899;
+            --yellow: #FFE600;
+            --black: #121212;
+            --white: #FFFFFF;
+            --border: 3.5px solid #121212;
+            --shadow: 6px 6px 0px #121212;
+            --shadow-hover: 10px 10px 0px #121212;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Space Grotesk', 'Kanit', sans-serif; }
+        body { background: var(--cream); color: var(--black); overflow-x: hidden; line-height: 1.5; }
+
+        header {
+            position: sticky; top: 0; z-index: 1000;
+            background: var(--cream); border-bottom: var(--border);
+            padding: 1.2rem 5%; display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo {
+            font-size: 1.8rem; font-weight: 900; text-decoration: none; color: var(--black);
+            background: var(--yellow); padding: 4px 14px; border: var(--border);
+            box-shadow: 4px 4px 0px var(--black); transform: rotate(-2deg); display: inline-block;
+            transition: transform 0.2s ease;
+        }
+        .logo:hover { transform: rotate(0deg) scale(1.05); }
+        nav ul { display: flex; gap: 12px; list-style: none; }
+        nav a {
+            text-decoration: none; color: var(--black); font-weight: 700; font-size: 1rem;
+            padding: 8px 16px; border: var(--border); background: var(--white);
+            box-shadow: 3px 3px 0px var(--black); transition: all 0.2s ease; cursor: pointer; display: inline-block;
+        }
+        nav a:hover, nav a.active {
+            background: var(--orange); color: var(--white);
+            transform: translate(-3px, -3px); box-shadow: 6px 6px 0px var(--black);
+        }
+
+        .page {
+            display: none; padding: 4rem 5%; max-width: 1280px; margin: 0 auto;
+            min-height: calc(100vh - 180px); animation: fadeIn 0.4s ease-in-out;
+        }
+        .page.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1.hero-title {
+            font-size: clamp(3rem, 7.5vw, 5.5rem); font-weight: 900; line-height: 0.95;
+            text-transform: uppercase; margin-bottom: 2rem; letter-spacing: -2px;
+        }
+        .highlight {
+            background: var(--orange); color: var(--white); padding: 0 12px;
+            border: var(--border); display: inline-block; transform: rotate(-1.5deg);
+        }
+        .badge {
+            background: var(--peach); border: var(--border); padding: 6px 16px;
+            font-weight: 800; border-radius: 50px; box-shadow: 3px 3px 0px var(--black);
+            display: inline-block; margin-bottom: 1.5rem; text-transform: uppercase;
+        }
+        .card {
+            background: var(--white); border: var(--border); box-shadow: var(--shadow);
+            padding: 2.5rem; transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+        .card:hover { transform: translate(-5px, -5px); box-shadow: var(--shadow-hover); }
+        .btn {
+            display: inline-block; background: var(--yellow); color: var(--black);
+            font-weight: 900; font-size: 1.2rem; text-decoration: none; padding: 16px 32px;
+            border: var(--border); box-shadow: var(--shadow); cursor: pointer;
+            transition: all 0.2s ease; text-transform: uppercase; border-radius: 0;
+        }
+        .btn:hover {
+            background: var(--orange); color: var(--white);
+            transform: translate(-4px, -4px); box-shadow: var(--shadow-hover);
+        }
+
+        .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: center; }
+        .collage { position: relative; }
+        .img-main {
+            width: 100%; height: 420px; object-fit: cover; border: var(--border);
+            box-shadow: var(--shadow); background: var(--peach);
+        }
+        .img-sub {
+            position: absolute; bottom: -30px; left: -30px; width: 65%; height: 220px;
+            object-fit: cover; border: var(--border); box-shadow: var(--shadow);
+            background: var(--yellow); transform: rotate(-3deg);
+        }
+        .shape-star {
+            position: absolute; top: -25px; right: -25px; width: 75px; height: 75px;
+            background: var(--yellow); border: var(--border); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-weight: 900;
+            font-size: 2.2rem; box-shadow: 3px 3px 0px var(--black); animation: spin 12s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+
+        .menu-img {
+            width: calc(100% + 5rem); height: 240px; object-fit: cover;
+            border-bottom: var(--border); margin: -2.5rem -2.5rem 1.5rem -2.5rem;
+        }
+        .price-tag {
+            position: absolute; top: 15px; right: 15px; background: var(--yellow);
+            border: var(--border); font-size: 1.3rem; font-weight: 900; padding: 4px 12px;
+            box-shadow: 3px 3px 0px var(--black); transform: rotate(3deg);
+        }
+
+        .step-num {
+            position: absolute; top: -20px; right: 20px; background: var(--yellow);
+            border: var(--border); width: 50px; height: 50px; display: flex;
+            align-items: center; justify-content: center; font-weight: 900; font-size: 1.5rem;
+            box-shadow: 3px 3px 0px var(--black);
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-weight: 900; margin-bottom: 0.5rem; text-transform: uppercase; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 14px; border: var(--border); background: var(--cream);
+            font-size: 1rem; font-weight: 600; box-shadow: 3px 3px 0px var(--black); outline: none;
+        }
+
+        footer {
+            border-top: var(--border); background: var(--black); color: var(--white);
+            text-align: center; padding: 2rem; font-weight: 700; margin-top: 4rem;
+        }
+
+        @media (max-width: 900px) {
+            header { flex-direction: column; gap: 1rem; }
+            nav ul { flex-wrap: wrap; justify-content: center; }
+            .hero { grid-template-columns: 1fr; }
+            .img-sub { position: relative; bottom: 0; left: 0; width: 100%; margin-top: 1rem; transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a onclick="switchPage('index')" class="logo">BOBA POP 🧋★</a>
+        <nav>
+            <ul>
+                <li><a onclick="switchPage('index')" id="nav-index" class="active">Home</a></li>
+                <li><a onclick="switchPage('services')" id="nav-services">Services</a></li>
+                <li><a onclick="switchPage('work')" id="nav-work">Menu & Work</a></li>
+                <li><a onclick="switchPage('process')" id="nav-process">Craft Process</a></li>
+                <li><a onclick="switchPage('contact')" id="nav-contact">Contact & Order</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 1. INDEX PAGE -->
+    <section id="index" class="page active">
+        <div class="hero">
+            <div>
+                <span class="badge">🧋 FRESHLY BREWED BOBA TEA STUDIO</span>
+                <h1 class="hero-title">CHEWY <span class="highlight">BOBA</span> & PREMIUM TEA EXPERIENCE!</h1>
+                <p style="font-size: 1.25rem; font-weight: 600; margin-bottom: 2rem;">
+                    ยินดีต้อนรับสู่ BOBA POP ร้านชานมไข่มุกแนวใหม่สไตล์ Creative Neo-Brutalism คัดสรรใบชาพรีเมียมต้มสดใหม่ทุกวัน เคี่ยวไข่มุกหนึบหนับสูตรไต้หวันแท้ อร่อยเข้มข้นจัดจ้านทุกแก้ว!
+                </p>
+                <a onclick="switchPage('work')" class="btn">เลือกดูเมนูเด็ด ➔</a>
+            </div>
+            <div class="collage">
+                <div class="shape-star">🧋</div>
+                <img src="https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=800&q=80" alt="Boba Milk Tea" class="img-main">
+                <img src="https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&w=600&q=80" alt="Brown Sugar Boba" class="img-sub">
+            </div>
+        </div>
+
+        <div class="card" style="background: var(--peach); text-align: center; margin-top: 5rem;">
+            <h2 style="font-size: 2.3rem; font-weight: 900; text-transform: uppercase;">SPECIAL OFFER: สั่ง 5 แก้ว ฟรี 1 แก้ว!</h2>
+            <p style="font-size: 1.15rem; font-weight: 600; margin: 1rem 0 1.5rem;">ยกระดับความฟินให้แก๊งของคุณ สั่งซื้อผ่านหน้าเว็บรับโปรโมชั่นสุดพิเศษทันที</p>
+            <a onclick="switchPage('contact')" class="btn" style="background: var(--white);">สั่งซื้อออนไลน์เลย</a>
+        </div>
+    </section>
+
+    <!-- 2. SERVICES PAGE -->
+    <section id="services" class="page">
+        <div style="margin-bottom: 3rem;">
+            <span class="badge">WHAT WE OFFER</span>
+            <h1 class="hero-title">OUR <span class="highlight">SERVICES</span></h1>
+            <p style="font-size: 1.2rem; font-weight: 600;">บริการครบวงจรเรื่องชานม ทั้งสั่งดื่มหน้าร้าน เดลิเวอรี่ งานจัดเลี้ยง และแฟรนไชส์</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <h2 style="font-size: 1.8rem; font-weight: 900; margin-bottom: 1rem;">01 / IN-STORE & DELIVERY</h2>
+                <p style="font-weight: 600;">เสิร์ฟความสดชื่นหน้าร้านพร้อมบรรยากาศสุดชิค หรือสั่งผ่านระบบออนไลน์ ส่งตรงถึงหน้าบ้านและออฟฟิศอย่างรวดเร็ว</p>
+            </div>
+            <div class="card" style="background: var(--peach);">
+                <h2 style="font-size: 1.8rem; font-weight: 900; margin-bottom: 1rem;">02 / CATERING & EVENTS</h2>
+                <p style="font-weight: 600;">บริการออกบูธชานมไข่มุกสำหรับงานแต่งงาน งานประชุม งานสัมมนา และปาร์ตี้บริษัท เสิร์ฟสดใหม่ช็อตต่อช็อต</p>
+            </div>
+            <div class="card">
+                <h2 style="font-size: 1.8rem; font-weight: 900; margin-bottom: 1rem;">03 / FRANCHISE & PARTNER</h2>
+                <p style="font-weight: 600;">ร่วมเป็นส่วนหนึ่งของแบรนด์ BOBA POP ด้วยระบบแฟรนไชส์สุดทันสมัย การันตีวัตถุดิบคุณภาพและการตลาดจัดจ้าน</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. WORK & MENU PAGE -->
+    <section id="work" class="page">
+        <div style="margin-bottom: 3rem;">
+            <span class="badge">SIGNATURE MENU</span>
+            <h1 class="hero-title">SIGNATURE <span class="highlight">CRAFT</span></h1>
+            <p style="font-size: 1.2rem; font-weight: 600;">เมนูไฮไลต์ระดับขายดีที่สุด ที่สาวกชานมไข่มุกห้ามพลาด!</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="price-tag">฿65</div>
+                <img src="https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=800&q=80" class="menu-img" alt="Brown Sugar Milk">
+                <h3 style="font-size: 1.6rem; font-weight: 900;">BROWN SUGAR BOBA</h3>
+                <p style="font-weight: 600; margin-top: 0.5rem;">ชานมไต้หวันเข้มข้น ผสานไข่มุกเคี่ยวบราวน์ซูการ์หอมหวาน ละมุนลิ้น</p>
+            </div>
+
+            <div class="card">
+                <div class="price-tag">฿70</div>
+                <img src="https://images.unsplash.com/photo-1534353473418-4cfa6c56fd38?auto=format&fit=crop&w=800&q=80" class="menu-img" alt="Matcha Latte">
+                <h3 style="font-size: 1.6rem; font-weight: 900;">MATCHA BOBA LATTE</h3>
+                <p style="font-weight: 600; margin-top: 0.5rem;">มัทฉะเกรดพิธีการจากอูจิ ประเทศญี่ปุ่น หอมเข้ม ท็อปด้วยไข่มุกบราวน์ซูการ์</p>
+            </div>
+
+            <div class="card">
+                <div class="price-tag">฿60</div>
+                <img src="https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&w=800&q=80" class="menu-img" alt="Thai Tea">
+                <h3 style="font-size: 1.6rem; font-weight: 900;">ROYAL THAI TEA</h3>
+                <p style="font-weight: 600; margin-top: 0.5rem;">ชาไทยรสโบราณกลมกล่อม หอมชาเข้มข้น หวานกำลังดี เสิร์ฟพร้อมพุดดิ้งเฉาก๊วย</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PROCESS PAGE -->
+    <section id="process" class="page">
+        <div style="margin-bottom: 3rem;">
+            <span class="badge">QUALITY GUARANTEE</span>
+            <h1 class="hero-title">BOBA <span class="highlight">PROCESS</span></h1>
+            <p style="font-size: 1.2rem; font-weight: 600;">4 ขั้นตอนเบื้องหลังความอร่อยระดับพรีเมียมของ BOBA POP</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="step-num">1</div>
+                <h3 style="font-size: 1.5rem; font-weight: 900; margin-bottom: 1rem;">TEA SELECTION</h3>
+                <p style="font-weight: 600;">คัดสรรเฉพาะใบชาออร์แกนิคคุณภาพเยี่ยมจากแหล่งปลูกชั้นนำ ชาไต้หวัน ชาไทย และมัทฉะญี่ปุ่น</p>
+            </div>
+            <div class="card">
+                <div class="step-num" style="background: var(--orange); color: var(--white);">2</div>
+                <h3 style="font-size: 1.5rem; font-weight: 900; margin-bottom: 1rem;">FRESH BREWING</h3>
+                <p style="font-weight: 600;">ต้มชาสดใหม่ทุกๆ 4 ชั่วโมง ควบคุมอุณหภูมิน้ำและเวลาสกัดชาอย่างแม่นยำ เพื่อความหอมเข้มไร้รสขมติดลิ้น</p>
+            </div>
+            <div class="card">
+                <div class="step-num" style="background: var(--peach);">3</div>
+                <h3 style="font-size: 1.5rem; font-weight: 900; margin-bottom: 1rem;">BOBA CRAFTING</h3>
+                <p style="font-weight: 600;">เคี่ยวไข่มุกเคสซาวาแท้ด้วยน้ำตาลบราวน์ซูการ์ไต้หวันนานกว่า 2 ชั่วโมง เพื่อความหนึบนุ่ม นุ่มนอกเด้งใน</p>
+            </div>
+            <div class="card">
+                <div class="step-num" style="background: var(--black); color: var(--white);">4</div>
+                <h3 style="font-size: 1.5rem; font-weight: 900; margin-bottom: 1rem;">PERFECT SERVE</h3>
+                <p style="font-weight: 600;">ผสมผสานสัดส่วนนมสดแท้และระดับความหวานตามใจคุณ รังสรรค์เป็นเครื่องดื่มสุดสดชื่นพร้อมเสิร์ฟ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CONTACT PAGE -->
+    <section id="contact" class="page">
+        <div style="margin-bottom: 3rem;">
+            <span class="badge">ORDER & INQUIRY</span>
+            <h1 class="hero-title">GET IN <span class="highlight">TOUCH</span></h1>
+            <p style="font-size: 1.2rem; font-weight: 600;">สั่งซื้อล่วงหน้า จองงานจัดเลี้ยง หรือสอบถามข้อมูลแฟรนไชส์</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="card" style="background: var(--yellow);">
+                <h2 style="font-size: 1.8rem; font-weight: 900; margin-bottom: 1.5rem;">BOBA POP HQ</h2>
+                <p style="font-weight: 700; margin-bottom: 1rem;">📍 LOCATION:<br>88 Siam Square Soi 5, Pathum Wan, Bangkok</p>
+                <p style="font-weight: 700; margin-bottom: 1rem;">✉️ EMAIL:<br>order@bobapop.com</p>
+                <p style="font-weight: 700; margin-bottom: 1rem;">📞 CALL / LINE:<br>+66 82 999 8888 (@bobapop)</p>
+                <p style="font-weight: 700;">⏰ OPEN DAILY:<br>10:00 AM - 9:00 PM</p>
+            </div>
+
+            <div class="card">
+                <form onsubmit="handleOrder(event)">
+                    <div class="form-group">
+                        <label>ชื่อของคุณ / YOUR NAME</label>
+                        <input type="text" placeholder="คุณสมชาย" required>
+                    </div>
+                    <div class="form-group">
+                        <label>เบอร์โทรศัพท์ / PHONE</label>
+                        <input type="tel" placeholder="081-234-5678" required>
+                    </div>
+                    <div class="form-group">
+                        <label>เลือกเมนูที่ต้องการสั่ง / SELECT MENU</label>
+                        <select required>
+                            <option value="">-- เลือกเมนู --</option>
+                            <option value="brown-sugar">Brown Sugar Boba (฿65)</option>
+                            <option value="matcha">Matcha Boba Latte (฿70)</option>
+                            <option value="thai-tea">Royal Thai Tea (฿60)</option>
+                            <option value="catering">สนใจสอบถามงานจัดเลี้ยง/แฟรนไชส์</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>รายละเอียดเพิ่มเติม / NOTES</label>
+                        <textarea rows="3" placeholder="ระบุระดับความหวาน (100%, 50%, 25%) หรือจำนวนแก้ว..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">ส่งรายการสั่งซื้อ ➔</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 BOBA POP CREATIVE TEA STUDIO. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script>
+        function switchPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            const targetPage = document.getElementById(pageId);
+            if(targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            const activeNav = document.getElementById(`nav-${pageId}`);
+            if(activeNav) {
+                activeNav.classList.add('active');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleOrder(e) {
+            e.preventDefault();
+            alert('ขอบคุณสำหรับคำสั่งซื้อ! ทีมงาน BOBA POP ได้รับข้อมูลแล้ว และจะโทรยืนยันออเดอร์ทันทีครับ 🧋✨');
+        }
+    </script>
+</body>
+</html>
